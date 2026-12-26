@@ -1,6 +1,22 @@
 
-import { poets, books, categories } from "./data.js";
-import { getPoetInfo, getBookInfo } from "./api.js";
+import { poets, books as defaultBooks, categories } from "./page/data.js";
+import { getPoetInfo, getBookInfo } from "./page/api.js";
+
+
+let adminBooks = JSON.parse(localStorage.getItem("books")) || [];
+
+let books = [
+    ...defaultBooks,
+    ...adminBooks.map((book, index) => ({
+        id: 1000 + index,
+        title: book.name,
+        author: book.author,
+        year: book.year,
+        genre: "Roman",
+        description: "Admin tomonidan qo‘shilgan kitob.",
+        excerpt: "Ushbu kitob haqida ma’lumot tez orada qo‘shiladi."
+    }))
+];
 
 const app = document.querySelector("#app");
 const page = document.body.dataset.page;
