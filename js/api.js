@@ -53,34 +53,72 @@ export async function getPoetInfo(name) {
         const image = entity.claims?.P18?.[0]?.mainsnak?.datavalue?.value;
 
         return {
-            description: entity.descriptions?.uz?.value || entity.descriptions?.en?.value || "",
+            description:
+                entity.descriptions?.uz?.value ||
+                entity.descriptions?.en?.value ||
+                "",
             image: image
                 ? `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(image)}`
                 : ""
         };
-    } catch {
+    } catch (error) {
+        console.error("Wikidata xatosi:", error);
         return null;
     }
 }
 
 export async function getBookInfo(title, author) {
     try {
-        const url = `https://openlibrary.org/search.json?title=${encodeURIComponent(title)}&author=${encodeURIComponent(author)}&limit=5`;
+        const url =
+            `https://openlibrary.org/search.json?title=${encodeURIComponent(title)}&author=${encodeURIComponent(author)}&limit=10`;
 
         const data = await request(url);
-        const book = data.docs?.[0];
+        const docs = data.docs || [];
+
+        function normalize(value) {
+            return String(value || "")
+                .toLowerCase()
+                .replace(/[‘’ʻ`']/g, "")
+                .replace(/[^a-z0-9а-яёўғқҳ\s]/gi, " ")
+                .replace(/\s+/g, " ")
+                .trim();
+        }
+
+        const wantedTitle = normalize(title);
+        const wantedAuthor = normalize(author);
+
+        const book = docs.find(item => {
+            const foundTitle = normalize(item.title);
+            const foundAuthors = (item.author_name || []).map(normalize);
+
+            const titleMatches =
+                foundTitle === wantedTitle ||
+                foundTitle.includes(wantedTitle) ||
+                wantedTitle.includes(foundTitle);
+
+            const authorMatches =
+                foundAuthors.length === 0 ||
+                foundAuthors.some(name =>
+                    name === wantedAuthor ||
+                    name.includes(wantedAuthor) ||
+                    wantedAuthor.includes(name)
+                );
+
+            return titleMatches && authorMatches;
+        });
 
         if (!book) return null;
 
-            return {
-                description: "",
-                image: book.cover_i
-                    ? `https://covers.openlibrary.org/b/id/${book.cover_i}-L.jpg`
-                    : "",
-                year: book.first_publish_year || "",
-                key: book.key || ""
-            };
-    } catch {
+        return {
+            description: "",
+            image: book.cover_i
+                ? `https://covers.openlibrary.org/b/id/${book.cover_i}-L.jpg`
+                : "",
+            year: book.first_publish_year || "",
+            key: book.key || ""
+        };
+    } catch (error) {
+        console.error("Open Library xatosi:", error);
         return null;
     }
 }

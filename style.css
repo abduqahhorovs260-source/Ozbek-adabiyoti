@@ -1127,3 +1127,29 @@ img {
         font-size: 23px;
     }
 }
+
+
+.book-cover-image {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.book-cover-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+}
+
+.book-cover-image .book-letter-cover {
+    width: 100%;
+    height: 100%;
+}
+
+.detail-cover-image {
+    min-height: 420px;
+}

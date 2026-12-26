@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adabiy Meros | Admin Panel</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+    <div class="login-page" id="loginPage">
+        <div class="login-card">
+            <div class="login-logo">AM</div>
+            <h1>Admin Panel</h1>
+            <p>Adabiy Meros boshqaruv tizimi</p>
+
+            <form id="loginForm">
+                <label>Login</label>
+                <input type="text" id="username" placeholder="Admin login" required>
+
+                <label>Parol</label>
+                <input type="password" id="password" placeholder="Admin parol" required>
+
+                <button type="submit">Tizimga kirish</button>
+                <p id="loginMessage"></p>
+            </form>
+        </div>
+    </div>
+
+    <div class="admin-layout" id="adminPanel" hidden>
+
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <div class="login-logo">AM</div>
+                <div>
+                    <h2>Adabiy Meros</h2>
+                    <span>ADMIN PANEL</span>
+                </div>
+            </div>
+
+            <nav>
+                <button class="nav-button active" data-page="dashboard">Dashboard</button>
+                <button class="nav-button" data-page="books">Kitoblar</button>
+                <button class="nav-button" data-page="poets">Mualliflar</button>
+                <button class="nav-button" data-page="categories">Kategoriyalar</button>
+            </nav>
+
+            <button class="logout-button" id="logoutButton">Chiqish</button>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <h1 id="pageTitle">Dashboard</h1>
+                    <p>Adabiy Meros boshqaruv markazi</p>
+                </div>
+                <div class="admin-profile">Admin</div>
+            </header>
+
+            <section id="dashboardPage" class="content-page">
+                <div class="welcome">
+                    <h2>Xush kelibsiz!</h2>
+                    <p>Saytingizdagi ma'lumotlarni shu yerdan boshqaring.</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span>Jami kitoblar</span>
+                        <h2 id="bookCount">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>Jami mualliflar</span>
+                        <h2 id="poetCount">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>Kategoriyalar</span>
+                        <h2 id="categoryCount">0</h2>
+                    </div>
+                </div>
+            </section>
+
+            <section id="booksPage" class="content-page" hidden>
+                <h2>Kitoblarni boshqarish</h2>
+                <div id="booksContent"></div>
+            </section>
+
+            <section id="poetsPage" class="content-page" hidden>
+                <h2>Mualliflarni boshqarish</h2>
+                <div id="poetsContent"></div>
+            </section>
+
+            <section id="categoriesPage" class="content-page" hidden>
+                <h2>Kategoriyalarni boshqarish</h2>
+                <div id="categoriesContent"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="./admin.js"></script>
+</body>
+</html>
