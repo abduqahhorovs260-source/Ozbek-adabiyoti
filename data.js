@@ -116,7 +116,6 @@ export const books = [
         author: "Alisher Navoiy",
         year: "1483–1485",
         genre: "Doston",
-        image: "https://kitobxon.com/img_knigi/1804.jpg",
         description: "Xamsa — Alisher Navoiyning besh dostondan tashkil topgan mashhur asari. Unda insoniy fazilatlar, adolat, muhabbat va ma’rifat g‘oyalari yoritilgan.",
         excerpt: "Xamsa Sharq adabiyotidagi an’anaviy besh doston turkumiga mansub. Navoiy ushbu asari orqali turkiy tilning badiiy imkoniyatlarini namoyon etgan."
     },
@@ -126,7 +125,6 @@ export const books = [
         author: "Alisher Navoiy",
         year: "1498–1499",
         genre: "Doston",
-        image: "https://storage.hilolnashr.uz/02b932baad729178c13c921f8e1ce4eab5202dc5/uploads/Product/2461/images/original_028feca1-e4ad-4e96-ab1d-ba6a2dbafd51.jpg",
         description: "Lison ut-tayr — ramziy va tasavvufiy mazmundagi doston. Asarda qushlarning haqiqat izlab qilgan safari orqali insonning ma’naviy kamoloti tasvirlanadi.",
         excerpt: "Dostonda qushlar o‘z podshohini izlab safarga chiqadi. Bu safar insonning o‘zligini anglash va ma’naviy kamolotga erishish yo‘lini ifodalaydi."
     },
@@ -136,7 +134,6 @@ export const books = [
         author: "Zahiriddin Muhammad Bobur",
         year: "XVI asr",
         genre: "Memuar",
-        image: "https://hikmatuyi.uz/media/covers/de/deea8e8f2001599a2a08d997403826e52a5f049c.webp",
         description: "Boburnoma — Zahiriddin Muhammad Boburning tarixiy-memuar asari. Unda muallifning hayoti, safarlari, tarixiy voqealar va tabiat tasvirlari aks etgan.",
         excerpt: "Boburnoma muallifning hayotiy kuzatishlari va tarixiy voqealar haqidagi xotiralarini o‘z ichiga oladi. Asarda turli o‘lkalar, insonlar va tabiat haqida ma’lumotlar beriladi."
     },
@@ -146,7 +143,6 @@ export const books = [
         author: "Abdulla Qodiriy",
         year: "1920-yillar",
         genre: "Roman",
-        image: "https://storage.hilolnashr.uz/02b932baad729178c13c921f8e1ce4eab5202dc5/uploads/Product/4847/images/original_67991bfe-9aca-4525-b91a-f5f0303bfdac.jpg",
         description: "O‘tkan kunlar — o‘zbek adabiyotidagi ilk romanlardan biri. Asarda Otabek va Kumush taqdiri orqali XIX asr Turkiston hayoti tasvirlanadi.",
         excerpt: "Otabek va Kumush muhabbati atrofida kechadigan voqealar orqali yozuvchi jamiyatdagi urf-odatlar, oilaviy munosabatlar va tarixiy muhitni ochib beradi."
     },
@@ -156,7 +152,6 @@ export const books = [
         author: "Abdulhamid Cho‘lpon",
         year: "1930-yil",
         genre: "Roman",
-        image: "https://storage.hilolnashr.uz/02b932baad729178c13c921f8e1ce4eab5202dc5/uploads/Product/6232/images/original_57cacced-c3aa-4dd4-977d-9982a9b2ea5f.jpg",
         description: "Kecha va kunduz — Cho‘lponning mashhur romani. Asarda jamiyat hayoti, inson taqdiri va ijtimoiy muammolar tasvirlangan.",
         excerpt: "Roman voqealari orqali muallif davrning murakkab ijtimoiy munosabatlari va inson hayotiga ta’sir qiluvchi muammolarni yoritadi."
     },
@@ -166,7 +161,6 @@ export const books = [
         author: "Oybek",
         year: "1944-yil",
         genre: "Tarixiy roman",
-        image: "https://storage.hilolnashr.uz/02b932baad729178c13c921f8e1ce4eab5202dc5/uploads/Product/2484/images/original_445ae419-4682-4198-933a-ddf971fc3d85.jpg",
         description: "Oybekning Navoiy romani buyuk shoir hayoti va ijodiy muhitini badiiy tasvirlaydi.",
         excerpt: "Asarda Alisher Navoiyning hayoti, ijodi, do‘stlari va o‘z davridagi tarixiy voqealar badiiy shaklda yoritilgan."
     },
@@ -176,7 +170,6 @@ export const books = [
         author: "Boborahim Mashrab",
         year: "XVII–XVIII asrlar",
         genre: "She’riy to‘plam",
-        image: "https://kitobxon.com/img_knigi/s558.jpg",
         description: "Devoni Mashrab shoirning she’riy merosini jamlagan to‘plam sifatida tanilgan.",
         excerpt: "Mashrab she’riyatida ishq, ma’rifat, insoniylik va tasavvufiy qarashlar muhim o‘rin egallaydi."
     },
@@ -187,8 +180,7 @@ export const books = [
         year: "1936",
         genre: "Qissa",
         description: "Shum bola ismli sho‘x bolaning sarguzashtlari va hayotiy voqealari haqida.",
-        excerpt: "Asarda bolaning sho‘xligi, topqirligi va hayot sinovlari tasvirlanadi.",
-        image: "https://storage.hilolnashr.uz/02b932baad729178c13c921f8e1ce4eab5202dc5/uploads/Product/1275/images/original_c7dcad4b-4f35-4fc6-9b50-84d4ecdbde87.jpg"
+        excerpt: "Asarda bolaning sho‘xligi, topqirligi va hayot sinovlari tasvirlanadi."
     },
     {
         id: 9,
@@ -197,8 +189,7 @@ export const books = [
         year: "1936",
         genre: "Qissa",
         description: "Insoniylik, mehr-oqibat va odamlar o‘rtasidagi munosabatlar haqida.",
-        excerpt: "Asarda mehr, insoniylik va hayotiy munosabatlar yoritilgan.",
-        image: "https://storage.hilolnashr.uz/02b932baad729178c13c921f8e1ce4eab5202dc5/uploads/Product/1275/images/original_c7dcad4b-4f35-4fc6-9b50-84d4ecdbde87.jpg"
+        excerpt: "Asarda mehr, insoniylik va hayotiy munosabatlar yoritilgan."
     },
     {
         id: 10,
@@ -207,8 +198,7 @@ export const books = [
         year: "1930",
         genre: "Qissa",
         description: "Jamiyatdagi murakkab hayot va inson taqdiri haqida hikoya qiluvchi asar.",
-        excerpt: "Asarda inson hayoti va davr muammolari aks ettiriladi.",
-        image: "https://storage.hilolnashr.uz/02b932baad729178c13c921f8e1ce4eab5202dc5/uploads/Product/1275/images/original_c7dcad4b-4f35-4fc6-9b50-84d4ecdbde87.jpg"
+        excerpt: "Asarda inson hayoti va davr muammolari aks ettiriladi."
     },
     {
         id: 11,
@@ -217,18 +207,16 @@ export const books = [
         year: "1934",
         genre: "Qissa",
         description: "Hajviy ruhda yozilgan, inson xarakteri va jamiyatdagi illatlarni ko‘rsatuvchi asar.",
-        excerpt: "Asarda kulgi orqali ayrim insoniy kamchiliklar tanqid qilinadi.",
-        image: "https://storage.hilolnashr.uz/02b932baad729178c13c921f8e1ce4eab5202dc5/uploads/Product/1275/images/original_c7dcad4b-4f35-4fc6-9b50-84d4ecdbde87.jpg"
+        excerpt: "Asarda kulgi orqali ayrim insoniy kamchiliklar tanqid qilinadi."
     },
     {
         id: 12,
         title: "Vaqt",
         author: "G‘afur G‘ulom",
-        year: "",
+        year: "1982",
         genre: "She’r",
         description: "Vaqtning qadri va inson umrining mazmuni haqida falsafiy she’r.",
-        excerpt: "She’rda vaqtning qadriga yetish va umrni mazmunli o‘tkazish g‘oyasi ilgari suriladi.",
-        image: "https://storage.hilolnashr.uz/02b932baad729178c13c921f8e1ce4eab5202dc5/uploads/Product/1275/images/original_c7dcad4b-4f35-4fc6-9b50-84d4ecdbde87.jpg"
+        excerpt: "She’rda vaqtning qadriga yetish va umrni mazmunli o‘tkazish g‘oyasi ilgari suriladi."
     },
     {
         id: 13,
@@ -237,8 +225,7 @@ export const books = [
         year: "1942",
         genre: "She’r",
         description: "Mehr-oqibat, insonparvarlik va yetim bolalarga g‘amxo‘rlik haqida.",
-        excerpt: "Asarda mehribonlik va insoniylik tuyg‘ulari ifodalangan.",
-        image: "https://storage.hilolnashr.uz/02b932baad729178c13c921f8e1ce4eab5202dc5/uploads/Product/1275/images/original_c7dcad4b-4f35-4fc6-9b50-84d4ecdbde87.jpg"
+        excerpt: "Asarda mehribonlik va insoniylik tuyg‘ulari ifodalangan."
     },
     {
         id: 14,
@@ -247,8 +234,7 @@ export const books = [
         year: "1929",
         genre: "She’riy to‘plam",
         description: "Shoirning ilk she’riy to‘plamlaridan biri.",
-        excerpt: "To‘plamda yoshlik, tabiat va hayot go‘zalligi kuylanadi.",
-        image: "https://storage.hilolnashr.uz/02b932baad729178c13c921f8e1ce4eab5202dc5/uploads/Product/1672/images/original_982573c8-bb40-4772-8ff9-b5b274d7dc56.jpg"
+        excerpt: "To‘plamda yoshlik, tabiat va hayot go‘zalligi kuylanadi."
     },
     {
         id: 15,
@@ -257,8 +243,7 @@ export const books = [
         year: "1930",
         genre: "She’riy to‘plam",
         description: "Shoirning dastlabki ijod namunalaridan tashkil topgan to‘plam.",
-        excerpt: "Asarlarda yangi hayot, tabiat va inson tuyg‘ulari tasvirlanadi.",
-        image: "https://storage.hilolnashr.uz/02b932baad729178c13c921f8e1ce4eab5202dc5/uploads/Product/1672/images/original_982573c8-bb40-4772-8ff9-b5b274d7dc56.jpg"
+        excerpt: "Asarlarda yangi hayot, tabiat va inson tuyg‘ulari tasvirlanadi."
     },
     {
         id: 16,
@@ -267,8 +252,7 @@ export const books = [
         year: "1937",
         genre: "Doston",
         description: "Oygul va Baxtiyorning sarguzashtlari, muhabbati va ezgulik uchun kurashi haqida.",
-        excerpt: "Dostonda yaxshilik va yomonlik, jasorat va muhabbat mavzulari yoritilgan.",
-        image: "https://storage.hilolnashr.uz/02b932baad729178c13c921f8e1ce4eab5202dc5/uploads/Product/1672/images/original_982573c8-bb40-4772-8ff9-b5b274d7dc56.jpg"
+        excerpt: "Dostonda yaxshilik va yomonlik, jasorat va muhabbat mavzulari yoritilgan."
     },
     {
         id: 17,
@@ -277,8 +261,7 @@ export const books = [
         year: "1938",
         genre: "Doston",
         description: "Ikki yoshning muhabbati va hayotiy kechinmalari haqida.",
-        excerpt: "Asarda muhabbat, sadoqat va insoniy tuyg‘ular tasvirlangan.",
-        image: "https://storage.hilolnashr.uz/02b932baad729178c13c921f8e1ce4eab5202dc5/uploads/Product/1672/images/original_982573c8-bb40-4772-8ff9-b5b274d7dc56.jpg"
+        excerpt: "Asarda muhabbat, sadoqat va insoniy tuyg‘ular tasvirlangan."
     },
     {
         id: 18,
@@ -287,18 +270,16 @@ export const books = [
         year: "1939",
         genre: "Doston",
         description: "Ezgulik, jasorat va orzular sari intilish g‘oyalarini aks ettiruvchi asar.",
-        excerpt: "Asarda ezgulikning yovuzlik ustidan g‘alaba qilishi tasvirlanadi.",
-        image: "https://storage.hilolnashr.uz/02b932baad729178c13c921f8e1ce4eab5202dc5/uploads/Product/1672/images/original_982573c8-bb40-4772-8ff9-b5b274d7dc56.jpg"
+        excerpt: "Asarda ezgulikning yovuzlik ustidan g‘alaba qilishi tasvirlanadi."
     },
     {
         id: 119,
         title: "Muqanna",
         author: "Hamid Olimjon",
-        year: "",
+        year: "1245",
         genre: "Drama",
         description: "Tarixiy voqealar va ozodlik uchun kurash mavzusiga bag‘ishlangan drama.",
-        excerpt: "Asarda xalq ozodligi, jasorat va vatanparvarlik g‘oyalari aks etadi.",
-        image: "https://storage.hilolnashr.uz/02b932baad729178c13c921f8e1ce4eab5202dc5/uploads/Product/1672/images/original_982573c8-bb40-4772-8ff9-b5b274d7dc56.jpg"
+        excerpt: "Asarda xalq ozodligi, jasorat va vatanparvarlik g‘oyalari aks etadi."
     },
     {
         id: 20,
@@ -307,8 +288,7 @@ export const books = [
         year: "1932",
         genre: "She’riy to‘plam",
         description: "Shoiraning ilk she’riy to‘plamlaridan biri.",
-        excerpt: "To‘plamda yoshlik, hayot va insoniy tuyg‘ular ifodalangan.",
-        image: "https://arboblar.uz/upload/people/a/9e18fde206fcc2a8b2bd233f5efca3630405.jpg"
+        excerpt: "To‘plamda yoshlik, hayot va insoniy tuyg‘ular ifodalangan."
     },
     {
         id: 21,
@@ -317,8 +297,7 @@ export const books = [
         year: "1938",
         genre: "She’riy to‘plam",
         description: "Yoshlar hayoti va ayollar dunyosiga bag‘ishlangan she’rlar to‘plami.",
-        excerpt: "Asarlarda yoshlarning orzu-umidlari va hayotga intilishi kuylanadi.",
-        image: "https://arboblar.uz/upload/people/a/9e18fde206fcc2a8b2bd233f5efca3630405.jpg"
+        excerpt: "Asarlarda yoshlarning orzu-umidlari va hayotga intilishi kuylanadi."
     },
     {
         id: 22,
@@ -327,8 +306,7 @@ export const books = [
         year: "1944",
         genre: "She’riy to‘plam",
         description: "Urush yillaridagi ayriliq, sog‘inch va sadoqat tuyg‘ulari aks etgan to‘plam.",
-        excerpt: "She’rlarda ayriliq, sabr va Vatanga muhabbat mavzulari yoritilgan.",
-        image: "https://arboblar.uz/upload/people/a/9e18fde206fcc2a8b2bd233f5efca3630405.jpg"
+        excerpt: "She’rlarda ayriliq, sabr va Vatanga muhabbat mavzulari yoritilgan."
     },
     {
         id: 23,
@@ -337,8 +315,7 @@ export const books = [
         year: "1948",
         genre: "She’riy to‘plam",
         description: "Mehnat, tabiat va inson hayotiga bag‘ishlangan she’rlar to‘plami.",
-        excerpt: "Shoira mehnatkash insonlarning hayoti va tabiat go‘zalligini kuylaydi.",
-        image: "https://arboblar.uz/upload/people/a/9e18fde206fcc2a8b2bd233f5efca3630405.jpg"
+        excerpt: "Shoira mehnatkash insonlarning hayoti va tabiat go‘zalligini kuylaydi."
     },
     {
         id: 24,
@@ -347,8 +324,7 @@ export const books = [
         year: "1958",
         genre: "She’riy to‘plam",
         description: "Insoniy munosabatlar, do‘stlik va mehr-muhabbat haqida.",
-        excerpt: "To‘plamda inson qalbi va mehr-oqibat mavzulari o‘rin olgan.",
-        image: "https://arboblar.uz/upload/people/a/9e18fde206fcc2a8b2bd233f5efca3630405.jpg"
+        excerpt: "To‘plamda inson qalbi va mehr-oqibat mavzulari o‘rin olgan."
     },
     {
         id: 25,
@@ -357,8 +333,7 @@ export const books = [
         year: "1995",
         genre: "She’riy turkum",
         description: "Shoiraning xotiralari va chuqur kechinmalarini aks ettiruvchi asar.",
-        excerpt: "Asarda xotira, sog‘inch va hayotiy kechinmalar ifodalangan.",
-        image: "https://arboblar.uz/upload/people/a/9e18fde206fcc2a8b2bd233f5efca3630405.jpg"
+        excerpt: "Asarda xotira, sog‘inch va hayotiy kechinmalar ifodalangan."
     },
     {
         id: 26,
@@ -367,8 +342,7 @@ export const books = [
         year: "1961",
         genre: "She’riy to‘plam",
         description: "Shoirning ilk she’riy to‘plami.",
-        excerpt: "To‘plamda yoshlik, muhabbat va hayot haqidagi she’rlar jamlangan.",
-        image: "https://akbt.terdpi.uz/storage/books/face/images/2_68d0e8bfb4302_1758521535.jpg"
+        excerpt: "To‘plamda yoshlik, muhabbat va hayot haqidagi she’rlar jamlangan."
     },
     {
         id: 27,
@@ -377,8 +351,7 @@ export const books = [
         year: "1962",
         genre: "She’riy to‘plam",
         description: "Insoniy tuyg‘ular va hayot go‘zalligini kuylovchi she’rlar to‘plami.",
-        excerpt: "Shoir o‘z she’rlari orqali inson qalbiga murojaat qiladi.",
-        image: "https://akbt.terdpi.uz/storage/books/face/images/2_68d0e8bfb4302_1758521535.jpg"
+        excerpt: "Shoir o‘z she’rlari orqali inson qalbiga murojaat qiladi."
     },
     {
         id: 28,
@@ -387,8 +360,7 @@ export const books = [
         year: "1963",
         genre: "She’riy to‘plam",
         description: "Inson tafakkuri, qalbi va hayotiy qarashlari haqida.",
-        excerpt: "Asarlarda yurak va aql o‘rtasidagi munosabatlar aks etadi.",
-        image: "https://akbt.terdpi.uz/storage/books/face/images/2_68d0e8bfb4302_1758521535.jpg"
+        excerpt: "Asarlarda yurak va aql o‘rtasidagi munosabatlar aks etadi."
     },
     {
         id: 29,
@@ -397,8 +369,7 @@ export const books = [
         year: "1965",
         genre: "Doston",
         description: "Urush va uning insonlar hayotida qoldirgan izlari haqida.",
-        excerpt: "Dostonda urush fojiasi va tinchlikning qadri ifodalangan.",
-        image: "https://akbt.terdpi.uz/storage/books/face/images/2_68d0e8bfb4302_1758521535.jpg"
+        excerpt: "Dostonda urush fojiasi va tinchlikning qadri ifodalangan."
     },
     {
         id: 30,
@@ -407,8 +378,7 @@ export const books = [
         year: "1968",
         genre: "She’riy to‘plam",
         description: "Mumtoz she’riyat an’analari asosida yaratilgan she’rlar to‘plami.",
-        excerpt: "To‘plamda muhabbat, go‘zallik va insoniy tuyg‘ular tarannum etiladi.",
-        image: "https://akbt.terdpi.uz/storage/books/face/images/2_68d0e8bfb4302_1758521535.jpg"
+        excerpt: "To‘plamda muhabbat, go‘zallik va insoniy tuyg‘ular tarannum etiladi."
     },
     {
         id: 31,
@@ -417,8 +387,7 @@ export const books = [
         year: "1979",
         genre: "Doston",
         description: "Erk, ozodlik va inson qadr-qimmati haqidagi falsafiy doston.",
-        excerpt: "Asarda adolat, erkinlik va inson ruhining qudrati yoritiladi.",
-        image: "https://akbt.terdpi.uz/storage/books/face/images/2_68d0e8bfb4302_1758521535.jpg"
+        excerpt: "Asarda adolat, erkinlik va inson ruhining qudrati yoritiladi."
     },
     {
         id: 32,
@@ -427,8 +396,7 @@ export const books = [
         year: "1965",
         genre: "She’riy to‘plam",
         description: "Shoirning ilk she’riy to‘plami.",
-        excerpt: "To‘plamda inson, tabiat va hayot haqidagi she’rlar jamlangan.",
-        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTaXlSoHJYHwsLeSynwt3O9fP7RD3Vwv-hDsOjhK0MNPh0GJDZVQ3Bz1kA&s=10"
+        excerpt: "To‘plamda inson, tabiat va hayot haqidagi she’rlar jamlangan."
     },
     {
         id: 33,
@@ -437,8 +405,7 @@ export const books = [
         year: "",
         genre: "She’r",
         description: "Muhabbat va sog‘inch tuyg‘ularini ifodalovchi she’riy asar.",
-        excerpt: "She’rda inson qalbidagi nozik tuyg‘ular ifodalanadi.",
-        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTaXlSoHJYHwsLeSynwt3O9fP7RD3Vwv-hDsOjhK0MNPh0GJDZVQ3Bz1kA&s=10"
+        excerpt: "She’rda inson qalbidagi nozik tuyg‘ular ifodalanadi."
     },
     {
         id: 34,
@@ -447,8 +414,7 @@ export const books = [
         year: "1974",
         genre: "She’riy to‘plam",
         description: "Vatan, xalq va milliy qadriyatlar haqida.",
-        excerpt: "Shoir ona yurtga bo‘lgan muhabbatini she’rlar orqali ifodalaydi.",
-        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTaXlSoHJYHwsLeSynwt3O9fP7RD3Vwv-hDsOjhK0MNPh0GJDZVQ3Bz1kA&s=10"
+        excerpt: "Shoir ona yurtga bo‘lgan muhabbatini she’rlar orqali ifodalaydi."
     },
     {
         id: 35,
@@ -457,8 +423,7 @@ export const books = [
         year: "1978",
         genre: "Doston",
         description: "Inson hayoti, ezgulik va ma’naviy qadriyatlar haqida.",
-        excerpt: "Asarda yaxshilik, yomonlik va inson mas’uliyati masalalari yoritiladi.",
-        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTaXlSoHJYHwsLeSynwt3O9fP7RD3Vwv-hDsOjhK0MNPh0GJDZVQ3Bz1kA&s=10"
+        excerpt: "Asarda yaxshilik, yomonlik va inson mas’uliyati masalalari yoritiladi."
     },
     {
         id: 36,
@@ -467,8 +432,7 @@ export const books = [
         year: "1980",
         genre: "Doston",
         description: "Hayot, o‘lim va inson tafakkuri haqida falsafiy asar.",
-        excerpt: "Asarda inson umri va uning mazmuni haqida fikr yuritiladi.",
-        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTaXlSoHJYHwsLeSynwt3O9fP7RD3Vwv-hDsOjhK0MNPh0GJDZVQ3Bz1kA&s=10"
+        excerpt: "Asarda inson umri va uning mazmuni haqida fikr yuritiladi."
     },
     {
         id: 37,
@@ -477,8 +441,7 @@ export const books = [
         year: "1992",
         genre: "She’riy turkum",
         description: "Shoirning haj safari taassurotlari va ma’naviy mushohadalari.",
-        excerpt: "Asarda ruhiy poklanish va ma’naviyat mavzulari aks etgan.",
-        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTaXlSoHJYHwsLeSynwt3O9fP7RD3Vwv-hDsOjhK0MNPh0GJDZVQ3Bz1kA&s=10"
+        excerpt: "Asarda ruhiy poklanish va ma’naviyat mavzulari aks etgan."
     },
     {
         id: 38,
@@ -487,8 +450,7 @@ export const books = [
         year: "",
         genre: "She’riy to‘plam",
         description: "Shoirning she’riy to‘plamlaridan biri.",
-        excerpt: "She’rlarda ona yurt, bolalik va insoniy tuyg‘ular kuylanadi.",
-        image: "https://kitobxon.com/img_knigi/s5229.jpg"
+        excerpt: "She’rlarda ona yurt, bolalik va insoniy tuyg‘ular kuylanadi."
     },
     {
         id: 39,
@@ -497,8 +459,7 @@ export const books = [
         year: "",
         genre: "She’riy to‘plam",
         description: "Samimiy tuyg‘ular va hayotiy kechinmalar aks etgan she’rlar to‘plami.",
-        excerpt: "Shoir sodda va xalqona uslubda inson qalbini tasvirlaydi.",
-        image: "https://kitobxon.com/img_knigi/s5229.jpg"
+        excerpt: "Shoir sodda va xalqona uslubda inson qalbini tasvirlaydi."
     },
     {
         id: 40,
@@ -507,8 +468,7 @@ export const books = [
         year: "",
         genre: "She’r",
         description: "Insonning orzu-umidlari va qalb kechinmalari haqida.",
-        excerpt: "She’rda samimiy iltijo va chuqur his-tuyg‘ular ifodalangan.",
-        image: "https://kitobxon.com/img_knigi/s5229.jpg"
+        excerpt: "She’rda samimiy iltijo va chuqur his-tuyg‘ular ifodalangan."
     },
     {
         id: 41,
@@ -517,8 +477,7 @@ export const books = [
         year: "",
         genre: "She’riy to‘plam",
         description: "Shoir ijodidagi lirik tuyg‘ularni aks ettiruvchi asarlardan.",
-        excerpt: "Asarda go‘zallik va nozik insoniy tuyg‘ular ifodalanadi.",
-        image: "https://kitobxon.com/img_knigi/s5229.jpg"
+        excerpt: "Asarda go‘zallik va nozik insoniy tuyg‘ular ifodalanadi."
     },
     {
         id: 42,
@@ -527,8 +486,7 @@ export const books = [
         year: "",
         genre: "She’riy to‘plam",
         description: "Muhabbat va sadoqat mavzulariga bag‘ishlangan she’rlar to‘plami.",
-        excerpt: "Shoir muhabbat va sadoqatni samimiy misralar bilan ifodalaydi.",
-        image: "https://kitobxon.com/img_knigi/s5229.jpg"
+        excerpt: "Shoir muhabbat va sadoqatni samimiy misralar bilan ifodalaydi."
     },
     {
         id: 43,
@@ -537,8 +495,7 @@ export const books = [
         year: "",
         genre: "She’riy to‘plam",
         description: "Shoirning lirik va hayotiy kechinmalarini aks ettiruvchi to‘plam.",
-        excerpt: "She’rlarda muhabbat, sog‘inch va insoniylik mavzulari o‘rin olgan.",
-        image: "https://kitobxon.com/img_knigi/s5229.jpg"
+        excerpt: "She’rlarda muhabbat, sog‘inch va insoniylik mavzulari o‘rin olgan."
     }
 ];
 

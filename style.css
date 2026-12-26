@@ -31,6 +31,32 @@ body[data-theme="dark"] {
     box-sizing: border-box;
 }
 
+
+.book-letter-cover {
+    width: 100%;
+    height: 100%;
+    min-height: 240px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: inherit;
+    background: linear-gradient(135deg, #cdd1e0, #dcb2b2);
+}
+
+.book-letter {
+    font-family: Georgia, serif;
+    font-size: 110px;
+    font-weight: bold;
+    color: #ffffff;
+    text-transform: uppercase;
+}
+
+.detail-book-cover .book-letter-cover {
+    min-height: 420px;
+    height: 100%;
+}
+
 html {
     scroll-behavior: smooth;
 }

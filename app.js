@@ -1,3 +1,4 @@
+
 import { poets, books, categories } from "./data.js";
 import { getPoetInfo, getBookInfo } from "./api.js";
 
@@ -20,7 +21,6 @@ const translations = {
     "Barcha asarlar": "Барча асарлар",
     "Batafsil": "Батафсил",
     "Asarni o‘qish": "Асарни ўқиш",
-    "Qidirish": "Қидириш",
     "Adiblarni qidiring...": "Адибларни қидиринг...",
     "Asarlarni qidiring...": "Асарларни қидиринг...",
     "Mashhur adiblar": "Машҳур адиблар",
@@ -52,7 +52,23 @@ const translations = {
     "Manzil": "Манзил",
     "Telefon": "Телефон",
     "Email": "Электрон почта",
-    "Ijtimoiy tarmoqlar": "Ижтимоий тармоқлар"
+    "Ijtimoiy tarmoqlar": "Ижтимоий тармоқлар",
+    "Barchasi": "Барчаси",
+    "O‘zbek adabiyoti xazinasi": "Ўзбек адабиёти хазинаси",
+    "Adabiyot namoyandalari": "Адабиёт намояндалари",
+    "Mutolaa uchun": "Мутолаа учун",
+    "Asarlarni ko‘rish": "Асарларни кўриш",
+    "Adiblar bilan tanishish": "Адиблар билан танишиш",
+    "Adabiy meros": "Адабий мерос",
+    "Adabiyot namoyandasi": "Адабиёт намояндаси",
+    "Mashhur asarlari": "Машҳур асарлари",
+    "Aloqa": "Алоқа",
+    "Aloqa ma’lumotlari": "Алоқа маълумотлари",
+    "Siz bilan muloqot qilishdan mamnunmiz": "Сиз билан мулоқот қилишдан мамнунмиз",
+    "Ma’lumot yuklanmoqda...": "Маълумот юкланмоқда...",
+    "Bu demo shakl, xabar serverga yuborilmadi.": "Бу демо шакл, хабар серверга юборилмади.",
+    "Elektron o‘qish": "Электрон ўқиш",
+    "Muallif haqida": "Муаллиф ҳақида"
 };
 
 function toCyrillic(value) {
@@ -91,7 +107,10 @@ function toCyrillic(value) {
         "Z": "З", "z": "з"
     };
 
-    return value.replace(/Sh|sh|Ch|ch|O‘|o‘|G‘|g‘|Yo|yo|Yu|yu|Ya|ya|Ye|ye|[A-Za-z]/g, char => map[char] || char);
+    return value.replace(
+        /Sh|sh|Ch|ch|O‘|o‘|G‘|g‘|Yo|yo|Yu|yu|Ya|ya|Ye|ye|[A-Za-z]/g,
+        char => map[char] || char
+    );
 }
 
 function toLatin(value) {
@@ -131,12 +150,20 @@ function toLatin(value) {
         "Ь": "", "ь": ""
     };
 
-    return value.replace(/[ШшЧчЎўҒғЁёЮюЯяЕеАаБбДдФфГгҲҳИиЖжКкЛлМмНнОоПпҚқРрСсТтУуВвХхЙйЗзЪъЬь]/g, char => map[char] ?? char);
+    return value.replace(
+        /[ШшЧчЎўҒғЁёЮюЯяЕеАаБбДдФфГгҲҳИиЖжКкЛлМмНнОоПпҚқРрСсТтУуВвХхЙйЗзЪъЬь]/g,
+        char => map[char] ?? char
+    );
 }
 
 function t(value) {
     if (typeof value !== "string") return value;
-    return language === "uz-cyrl" ? toCyrillic(value) : value;
+
+    if (language === "uz-cyrl") {
+        return translations[value] || toCyrillic(value);
+    }
+
+    return value;
 }
 
 function escapeHTML(value = "") {
@@ -149,8 +176,18 @@ function escapeHTML(value = "") {
     })[char]);
 }
 
-function safeImage(image, fallback = "https://images.unsplash.com/photo-1519682337058-a94d519337bc?w=700") {
+function safeImage(image, fallback = "https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=700") {
     return image || fallback;
+}
+
+function bookLetter(book) {
+    const letter = book.title.trim().charAt(0).toUpperCase();
+
+    return `
+        <div class="book-letter-cover">
+            <span class="book-letter">${escapeHTML(letter)}</span>
+        </div>
+    `;
 }
 
 function header() {
@@ -169,16 +206,23 @@ function header() {
                     <span class="brand-mark">A</span>
                     <span>${t("Adabiy Meros")}<small>O‘zbek adabiyoti xazinasi</small></span>
                 </a>
+
                 <button class="mobile-menu-button" id="mobile-menu-button" aria-label="Menyu">
                     <span></span><span></span><span></span>
                 </button>
+
                 <nav class="main-nav" id="main-nav">
                     ${links.map(([url, label, key]) => `
                         <a href="${url}" class="${page === key ? "active" : ""}">${t(label)}</a>
                     `).join("")}
+
                     <div class="nav-actions">
-                        <button class="icon-button" id="theme-button" aria-label="Rang rejimi">${theme === "dark" ? "☀️" : "🌙"}</button>
-                        <button class="language-button" id="language-button">${language === "uz" ? "КИР" : "LOT"}</button>
+                        <button class="icon-button" id="theme-button" aria-label="Rang rejimi">
+                            ${theme === "dark" ? "☀️" : "🌙"}
+                        </button>
+                        <button class="language-button" id="language-button">
+                            ${language === "uz" ? "КИР" : "LOT"}
+                        </button>
                     </div>
                 </nav>
             </div>
@@ -194,7 +238,9 @@ function footer() {
                     <span class="brand-mark">A</span>
                     <span>${t("Adabiy Meros")}<small>O‘zbek adabiyoti xazinasi</small></span>
                 </a>
+
                 <p>${t("Adabiyot — millat xotirasi.")}</p>
+
                 <span>© ${new Date().getFullYear()} ${t("Barcha huquqlar himoyalangan.")}</span>
             </div>
         </footer>
@@ -217,8 +263,14 @@ function poetCard(poet) {
     return `
         <a class="poet-card" href="profile.html?id=${poet.id}">
             <div class="poet-image-wrap">
-                <img src="${safeImage(poet.image)}" alt="${escapeHTML(t(poet.name))}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=700'">
+                <img
+                    src="${safeImage(poet.image)}"
+                    alt="${escapeHTML(t(poet.name))}"
+                    loading="lazy"
+                    onerror="this.src='https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=700'"
+                >
             </div>
+
             <div class="poet-card-content">
                 <span class="card-meta">${escapeHTML(t(poet.years))}</span>
                 <h3>${escapeHTML(t(poet.name))}</h3>
@@ -233,8 +285,9 @@ function bookCard(book) {
     return `
         <a class="book-card" href="story.html?id=${book.id}">
             <div class="book-cover-wrap">
-                <img src="${safeImage(book.image)}" alt="${escapeHTML(t(book.title))}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=700'">
+                ${bookLetter(book)}
             </div>
+
             <div class="book-card-content">
                 <span class="card-meta">${escapeHTML(t(book.genre))}</span>
                 <h3>${escapeHTML(t(book.title))}</h3>
@@ -252,44 +305,93 @@ function homePage() {
                 <div class="container hero-grid">
                     <div class="hero-content">
                         <span class="eyebrow">${t("O‘zbek adabiyoti xazinasi")}</span>
+
                         <h1>${t("Buyuk adiblar merosi bilan tanishing")}</h1>
+
                         <p>${t("O‘zbek adabiyotining bebaho asarlari, mashhur ijodkorlari va boy tarixini bir joyda kashf eting.")}</p>
+
                         <div class="hero-actions">
-                            <a href="books.html" class="button button-primary">${t("Asarlarni ko‘rish")} <span>→</span></a>
-                            <a href="poets.html" class="button button-outline">${t("Adiblar bilan tanishish")}</a>
+                            <a href="books.html" class="button button-primary">
+                                ${t("Asarlarni ko‘rish")} <span>→</span>
+                            </a>
+
+                            <a href="poets.html" class="button button-outline">
+                                ${t("Adiblar bilan tanishish")}
+                            </a>
                         </div>
+
                         <div class="hero-stats">
-                            <div><strong>${poets.length.toString().padStart(2, "0")}+</strong><span>${t("Adiblar")}</span></div>
-                            <div><strong>${books.length.toString().padStart(2, "0")}+</strong><span>${t("Asarlar")}</span></div>
-                            <div><strong>100%</strong><span>${t("Adabiy meros")}</span></div>
+                            <div>
+                                <strong>${poets.length.toString().padStart(2, "0")}+</strong>
+                                <span>${t("Adiblar")}</span>
+                            </div>
+
+                            <div>
+                                <strong>${books.length.toString().padStart(2, "0")}+</strong>
+                                <span>${t("Asarlar")}</span>
+                            </div>
+
+                            <div>
+                                <strong>100%</strong>
+                                <span>${t("Adabiy meros")}</span>
+                            </div>
                         </div>
                     </div>
+
                     <div class="hero-visual">
                         <div class="hero-image-main">
-                            <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=1000" alt="Kitoblar bilan to‘la kutubxona">
+                            <img
+                                src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=1000"
+                                alt="Kitoblar bilan to‘la kutubxona"
+                            >
                         </div>
-                        <div class="hero-note"><span>✦</span><p>${t("Har bir kitob — yangi olam eshigi.")}</p></div>
+
+                        <div class="hero-note">
+                            <span>✦</span>
+                            <p>${t("Har bir kitob — yangi olam eshigi.")}</p>
+                        </div>
                     </div>
                 </div>
             </section>
+
             <section class="section">
                 <div class="container">
                     <div class="section-heading">
-                        <div><span class="eyebrow">${t("Adabiyot namoyandalari")}</span><h2>${t("Mashhur adiblar")}</h2></div>
-                        <a class="text-link" href="poets.html">${t("Barcha adiblar")} →</a>
+                        <div>
+                            <span class="eyebrow">${t("Adabiyot namoyandalari")}</span>
+                            <h2>${t("Mashhur adiblar")}</h2>
+                        </div>
+
+                        <a class="text-link" href="poets.html">
+                            ${t("Barcha adiblar")} →
+                        </a>
                     </div>
-                    <div class="poet-grid">${poets.slice(0, 4).map(poetCard).join("")}</div>
+
+                    <div class="poet-grid">
+                        ${poets.slice(0, 4).map(poetCard).join("")}
+                    </div>
                 </div>
             </section>
+
             <section class="section section-soft">
                 <div class="container">
                     <div class="section-heading">
-                        <div><span class="eyebrow">${t("Mutolaa uchun")}</span><h2>${t("Mashhur asarlar")}</h2></div>
-                        <a class="text-link" href="books.html">${t("Barcha asarlar")} →</a>
+                        <div>
+                            <span class="eyebrow">${t("Mutolaa uchun")}</span>
+                            <h2>${t("Mashhur asarlar")}</h2>
+                        </div>
+
+                        <a class="text-link" href="books.html">
+                            ${t("Barcha asarlar")} →
+                        </a>
                     </div>
-                    <div class="book-grid">${books.slice(0, 4).map(bookCard).join("")}</div>
+
+                    <div class="book-grid">
+                        ${books.slice(0, 4).map(bookCard).join("")}
+                    </div>
                 </div>
             </section>
+
             <section class="quote-section">
                 <div class="container quote-inner">
                     <span class="quote-mark">“</span>
@@ -308,15 +410,29 @@ function poetsPage() {
 
     return `
         <main>
-            ${pageHeading("Adabiyot namoyandalari", "O‘zbek adiblari", "Milliy adabiyotimiz rivojiga hissa qo‘shgan buyuk ijodkorlar bilan tanishing.")}
+            ${pageHeading(
+                "Adabiyot namoyandalari",
+                "O‘zbek adiblari",
+                "Milliy adabiyotimiz rivojiga hissa qo‘shgan buyuk ijodkorlar bilan tanishing."
+            )}
+
             <section class="section">
                 <div class="container">
                     <div class="search-bar">
                         <span>⌕</span>
-                        <input id="search-input" type="search" placeholder="${t("Adiblarni qidiring...")}" value="${escapeHTML(searchValue)}">
+                        <input
+                            id="search-input"
+                            type="search"
+                            placeholder="${t("Adiblarni qidiring...")}"
+                            value="${escapeHTML(searchValue)}"
+                        >
                     </div>
+
                     <div class="poet-grid" id="poet-results">
-                        ${filtered.length ? filtered.map(poetCard).join("") : `<p class="empty-state">${t("Adiblar topilmadi")}</p>`}
+                        ${filtered.length
+                            ? filtered.map(poetCard).join("")
+                            : `<p class="empty-state">${t("Adiblar topilmadi")}</p>`
+                        }
                     </div>
                 </div>
             </section>
@@ -332,21 +448,47 @@ function booksPage() {
 
     return `
         <main>
-            ${pageHeading("Mutolaa olami", "Adabiy asarlar", "O‘zbek adabiyotining mashhur romanlari, dostonlari va she’riy merosi.")}
+            ${pageHeading(
+                "Mutolaa olami",
+                "Adabiy asarlar",
+                "O‘zbek adabiyotining mashhur romanlari, dostonlari va she’riy merosi."
+            )}
+
             <section class="section">
                 <div class="container">
                     <div class="search-bar">
                         <span>⌕</span>
-                        <input id="search-input" type="search" placeholder="${t("Asarlarni qidiring...")}" value="${escapeHTML(searchValue)}">
+                        <input
+                            id="search-input"
+                            type="search"
+                            placeholder="${t("Asarlarni qidiring...")}"
+                            value="${escapeHTML(searchValue)}"
+                        >
                     </div>
+
                     <div class="category-filters">
-                        <button class="filter-button ${!activeCategory ? "selected" : ""}" data-category="">${t("Barchasi")}</button>
+                        <button
+                            class="filter-button ${!activeCategory ? "selected" : ""}"
+                            data-category=""
+                        >
+                            ${t("Barchasi")}
+                        </button>
+
                         ${categories.map(category => `
-                            <button class="filter-button ${activeCategory === category.name ? "selected" : ""}" data-category="${escapeHTML(category.name)}">${escapeHTML(t(category.name))}</button>
+                            <button
+                                class="filter-button ${activeCategory === category.name ? "selected" : ""}"
+                                data-category="${escapeHTML(category.name)}"
+                            >
+                                ${escapeHTML(t(category.name))}
+                            </button>
                         `).join("")}
                     </div>
+
                     <div class="book-grid" id="book-results">
-                        ${filtered.length ? filtered.map(bookCard).join("") : `<p class="empty-state">${t("Asarlar topilmadi")}</p>`}
+                        ${filtered.length
+                            ? filtered.map(bookCard).join("")
+                            : `<p class="empty-state">${t("Asarlar topilmadi")}</p>`
+                        }
                     </div>
                 </div>
             </section>
@@ -359,40 +501,66 @@ async function poetDetailPage() {
     const poet = poets.find(item => item.id === id);
 
     if (!poet) {
-        return `<main class="section"><div class="container empty-state">${t("Ma’lumot topilmadi")} <a href="poets.html">${t("Asosiy sahifaga qaytish")}</a></div></main>`;
+        return `
+            <main class="section">
+                <div class="container empty-state">
+                    ${t("Ma’lumot topilmadi")}
+                    <a href="poets.html">${t("Asosiy sahifaga qaytish")}</a>
+                </div>
+            </main>
+        `;
     }
 
-    const works = books.filter(book => poet.works.includes(book.id));
+    const works = books.filter(book => book.author === poet.name);
+    const apiInfo = await getPoetInfo(poet.name).catch(() => null);
 
-    app.innerHTML = `${header()}<main class="detail-loading"><div class="container">${t("Ma’lumot yuklanmoqda...")}</div></main>${footer()}`;
-
-    const apiInfo = await getPoetInfo(poet.name);
     const description = apiInfo?.description || poet.description;
-    const image = apiInfo?.image || poet.image;
 
     return `
         <main>
             <section class="profile-section">
                 <div class="container">
-                    <a href="poets.html" class="back-link">← ${t("Barcha adiblar")}</a>
+                    <a href="poets.html" class="back-link">
+                        ← ${t("Barcha adiblar")}
+                    </a>
+
                     <div class="profile-layout">
                         <div class="profile-image">
-                            <img src="${safeImage(image)}" alt="${escapeHTML(t(poet.name))}" onerror="this.src='https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=700'">
+                            <img
+                                src="${safeImage(poet.image)}"
+                                alt="${escapeHTML(t(poet.name))}"
+                                onerror="this.src='https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=700'"
+                            >
                         </div>
+
                         <div class="profile-info">
                             <span class="eyebrow">${t("Adabiyot namoyandasi")}</span>
                             <h1>${escapeHTML(t(poet.name))}</h1>
                             <p class="profile-years">${escapeHTML(t(poet.years))}</p>
                             <p class="profile-profession">${escapeHTML(t(poet.profession))}</p>
-                            <div class="profile-description">${escapeHTML(t(description))}</div>
+                            <div class="profile-description">
+                                ${escapeHTML(t(description))}
+                            </div>
                         </div>
                     </div>
                 </div>
             </section>
+
             <section class="section">
                 <div class="container">
-                    <div class="section-heading"><div><span class="eyebrow">${t("Ijod namunalari")}</span><h2>${t("Mashhur asarlari")}</h2></div></div>
-                    <div class="book-grid">${works.length ? works.map(bookCard).join("") : `<p class="empty-state">${t("Ma’lumot topilmadi")}</p>`}</div>
+                    <div class="section-heading">
+                        <div>
+                            <span class="eyebrow">${t("Ijod namunalari")}</span>
+                            <h2>${t("Mashhur asarlari")}</h2>
+                        </div>
+                    </div>
+
+                    <div class="book-grid">
+                        ${works.length
+                            ? works.map(bookCard).join("")
+                            : `<p class="empty-state">${t("Ma’lumot topilmadi")}</p>`
+                        }
+                    </div>
                 </div>
             </section>
         </main>
@@ -404,49 +572,103 @@ async function bookDetailPage() {
     const book = books.find(item => item.id === id);
 
     if (!book) {
-        return `<main class="section"><div class="container empty-state">${t("Ma’lumot topilmadi")} <a href="books.html">${t("Asosiy sahifaga qaytish")}</a></div></main>`;
+        return `
+            <main class="section">
+                <div class="container empty-state">
+                    ${t("Ma’lumot topilmadi")}
+                    <a href="books.html">${t("Asosiy sahifaga qaytish")}</a>
+                </div>
+            </main>
+        `;
     }
 
-    const apiInfo = await getBookInfo(book.title, book.author);
-    const image = apiInfo?.image || book.image;
+    const apiInfo = await getBookInfo(book.title, book.author).catch(() => null);
     const description = apiInfo?.description || book.description;
     const poet = poets.find(item => item.name === book.author);
-    const fullTextUrl = apiInfo?.key ? `https://openlibrary.org${apiInfo.key}` : "";
+
+    const readingUrl = `https://www.google.com/search?tbm=bks&q=${encodeURIComponent(book.title + " " + book.author)}`;
 
     return `
         <main>
             <section class="book-detail-section">
                 <div class="container">
-                    <a href="books.html" class="back-link">← ${t("Barcha asarlar")}</a>
+                    <a href="books.html" class="back-link">
+                        ← ${t("Barcha asarlar")}
+                    </a>
+
                     <div class="book-detail-layout">
                         <div class="detail-book-cover">
-                            <img src="${safeImage(image)}" alt="${escapeHTML(t(book.title))}" onerror="this.src='https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=700'">
+                            ${bookLetter(book)}
                         </div>
+
                         <div class="book-detail-info">
                             <span class="eyebrow">${escapeHTML(t(book.genre))}</span>
+
                             <h1>${escapeHTML(t(book.title))}</h1>
-                            <p class="book-author">${t("Muallif")}: ${escapeHTML(t(book.author))}</p>
+
+                            <p class="book-author">
+                                ${t("Muallif")}: ${escapeHTML(t(book.author))}
+                            </p>
+
                             <div class="book-facts">
-                                <div><span>${t("Yili")}</span><strong>${escapeHTML(t(book.year))}</strong></div>
-                                <div><span>${t("Janr")}</span><strong>${escapeHTML(t(book.genre))}</strong></div>
+                                <div>
+                                    <span>${t("Yili")}</span>
+                                    <strong>${escapeHTML(t(book.year))}</strong>
+                                </div>
+
+                                <div>
+                                    <span>${t("Janr")}</span>
+                                    <strong>${escapeHTML(t(book.genre))}</strong>
+                                </div>
                             </div>
+
                             <h2>${t("Kitob haqida")}</h2>
+
                             <p>${escapeHTML(t(description))}</p>
+
                             <div class="detail-actions">
-                                ${poet ? `<a href="profile.html?id=${poet.id}" class="button button-outline">${t("Muallif haqida")}</a>` : ""}
-                                ${fullTextUrl ? `<a href="${fullTextUrl}" target="_blank" rel="noopener noreferrer" class="button button-primary">${t("Manbani ko‘rish")} ↗</a>` : ""}
+                                ${poet ? `
+                                    <a href="profile.html?id=${poet.id}" class="button button-outline">
+                                        ${t("Muallif haqida")}
+                                    </a>
+                                ` : ""}
+
+                                <a
+                                    href="${readingUrl}"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="button button-primary"
+                                >
+                                    📖 ${t("Elektron o‘qish")} ↗
+                                </a>
                             </div>
                         </div>
                     </div>
                 </div>
             </section>
+
             <section class="section section-soft">
                 <div class="container reading-container">
                     <span class="eyebrow">${t("Asardan parcha")}</span>
+
                     <h2>${escapeHTML(t(book.title))}</h2>
-                    <p class="reading-text">${escapeHTML(t(book.excerpt))}</p>
-                    <p class="reading-note">${t("Bu sahifada asar haqida qisqacha ma’lumot va tanlangan parcha berilgan. To‘liq matn uchun qonuniy elektron manbadan foydalaning.")}</p>
-                    ${fullTextUrl ? `<a href="${fullTextUrl}" target="_blank" rel="noopener noreferrer" class="button button-primary">${t("Davomini o‘qish")} ↗</a>` : ""}
+
+                    <p class="reading-text">
+                        ${escapeHTML(t(book.excerpt))}
+                    </p>
+
+                    <p class="reading-note">
+                        ${t("Bu sahifada asar haqida qisqacha ma’lumot va tanlangan parcha berilgan. To‘liq matn uchun qonuniy elektron manbadan foydalaning.")}
+                    </p>
+
+                    <a
+                        href="${readingUrl}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="button button-primary"
+                    >
+                        📖 ${t("Elektron o‘qish")} ↗
+                    </a>
                 </div>
             </section>
         </main>
@@ -456,16 +678,37 @@ async function bookDetailPage() {
 function aboutPage() {
     return `
         <main>
-            ${pageHeading("Biz haqimizda", "Adabiy Meros loyihasi", "Milliy adabiyotimizni keng targ‘ib qilish va kitobxonlik madaniyatini rivojlantirish uchun yaratilgan elektron makon.")}
+            ${pageHeading(
+                "Biz haqimizda",
+                "Adabiy Meros loyihasi",
+                "Milliy adabiyotimizni keng targ‘ib qilish va kitobxonlik madaniyatini rivojlantirish uchun yaratilgan elektron makon."
+            )}
+
             <section class="section">
                 <div class="container about-layout">
-                    <div class="about-image"><img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=1000" alt="Kutubxona"></div>
+                    <div class="about-image">
+                        <img
+                            src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=1000"
+                            alt="Kutubxona"
+                        >
+                    </div>
+
                     <div class="about-content">
                         <span class="eyebrow">${t("Bizning maqsadimiz")}</span>
+
                         <h2>${t("Adabiy merosni kelajak avlodga yetkazish")}</h2>
-                        <p>${t("Adabiy Meros — o‘zbek adabiyotining mashhur namoyandalari, ularning hayoti va ijodi hamda asarlari haqida ma’lumot beruvchi elektron loyiha.")}</p>
-                        <p>${t("Loyiha orqali foydalanuvchilar adiblar haqida ma’lumot olishi, asarlarni izlab topishi va milliy adabiyotimiz bilan yaqindan tanishishi mumkin.")}</p>
-                        <a href="books.html" class="button button-primary">${t("Asarlarni ko‘rish")} →</a>
+
+                        <p>
+                            ${t("Adabiy Meros — o‘zbek adabiyotining mashhur namoyandalari, ularning hayoti va ijodi hamda asarlari haqida ma’lumot beruvchi elektron loyiha.")}
+                        </p>
+
+                        <p>
+                            ${t("Loyiha orqali foydalanuvchilar adiblar haqida ma’lumot olishi, asarlarni izlab topishi va milliy adabiyotimiz bilan yaqindan tanishishi mumkin.")}
+                        </p>
+
+                        <a href="books.html" class="button button-primary">
+                            ${t("Asarlarni ko‘rish")} →
+                        </a>
                     </div>
                 </div>
             </section>
@@ -476,21 +719,81 @@ function aboutPage() {
 function contactPage() {
     return `
         <main>
-            ${pageHeading("Aloqa", "Biz bilan bog‘laning", "Savol, taklif yoki fikrlaringizni bizga yuboring.")}
+            ${pageHeading(
+                "Aloqa",
+                "Biz bilan bog‘laning",
+                "Savol, taklif yoki fikrlaringizni bizga yuboring."
+            )}
+
             <section class="section">
                 <div class="container contact-layout">
                     <div class="contact-information">
                         <span class="eyebrow">${t("Aloqa ma’lumotlari")}</span>
+
                         <h2>${t("Siz bilan muloqot qilishdan mamnunmiz")}</h2>
-                        <div class="contact-item"><span class="contact-icon">🌍</span><div><strong>${t("Manzil")}</strong><p>${t("Toshken viloyati, qibray tumani")}</p></div></div>
-                        <div class="contact-item"><span class="contact-icon">✉️</span><div><strong>${t("Elektron pochta")}</strong><a href="abduqahhorovs260@gmail.com"><p>abduqahhorovs260@gmail.com</p></a></div></div>
-                        <div class="contact-item"><span class="contact-icon">📶</span><div><strong>${t("Ijtimoiy tarmoqlar")}</strong><p>Telegram · Instagram</p></div></div>
+
+                        <div class="contact-item">
+                            <span class="contact-icon">🌍</span>
+                            <div>
+                                <strong>${t("Manzil")}</strong>
+                                <p>${t("Toshkent viloyati, Qibray tumani")}</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <span class="contact-icon">✉️</span>
+                            <div>
+                                <strong>${t("Elektron pochta")}</strong>
+                                <a href="mailto:abduqahhorovs260@gmail.com">
+                                    <p>abduqahhorovs260@gmail.com</p>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <span class="contact-icon">📶</span>
+                            <div>
+                                <strong>${t("Ijtimoiy tarmoqlar")}</strong>
+                                <p>Telegram · Instagram</p>
+                            </div>
+                        </div>
                     </div>
+
                     <form class="contact-form" id="contact-form">
-                        <label>${t("Ismingiz")}<input type="text" name="name" placeholder="${t("Ismingiz")}" required></label>
-                        <label>${t("Elektron pochta")}<input type="email" name="email" placeholder="example@email.com" required></label>
-                        <label>${t("Xabaringiz")}<textarea name="message" rows="6" placeholder="${t("Xabaringiz")}" required></textarea></label>
-                        <button type="submit" class="button button-primary">${t("Xabar yuborish")} →</button>
+                        <label>
+                            ${t("Ismingiz")}
+                            <input
+                                type="text"
+                                name="name"
+                                placeholder="${t("Ismingiz")}"
+                                required
+                            >
+                        </label>
+
+                        <label>
+                            ${t("Elektron pochta")}
+                            <input
+                                type="email"
+                                name="email"
+                                placeholder="example@email.com"
+                                required
+                            >
+                        </label>
+
+                        <label>
+                            ${t("Xabaringiz")}
+                            <textarea
+                                name="message"
+                                rows="6"
+                                placeholder="${t("Xabaringiz")}"
+                                required
+                            ></textarea>
+                        </label>
+
+                        <button type="submit" class="button button-primary">
+                            ${t("Xabar yuborish")} →
+                        </button>
+
                         <p class="form-message" id="form-message"></p>
                     </form>
                 </div>
@@ -514,20 +817,25 @@ async function render() {
     if (page === "contact") content = contactPage();
 
     app.innerHTML = header() + content + footer();
+
     bindEvents();
 }
 
 function bindEvents() {
     document.querySelector("#theme-button")?.addEventListener("click", () => {
         theme = theme === "light" ? "dark" : "light";
+
         localStorage.setItem("adabiy-theme", theme);
         document.body.dataset.theme = theme;
+
         render();
     });
 
     document.querySelector("#language-button")?.addEventListener("click", () => {
         language = language === "uz" ? "uz-cyrl" : "uz";
+
         localStorage.setItem("adabiy-language", language);
+
         render();
     });
 
@@ -539,13 +847,17 @@ function bindEvents() {
         searchValue = event.target.value;
 
         const filtered = page === "poets"
-            ? poets.filter(poet => `${poet.name} ${poet.profession}`.toLowerCase().includes(searchValue.toLowerCase()))
+            ? poets.filter(poet =>
+                `${poet.name} ${poet.profession}`.toLowerCase().includes(searchValue.toLowerCase())
+            )
             : books.filter(book =>
                 `${book.title} ${book.author} ${book.genre}`.toLowerCase().includes(searchValue.toLowerCase()) &&
                 (!activeCategory || book.genre === activeCategory)
             );
 
-        const results = document.querySelector(page === "poets" ? "#poet-results" : "#book-results");
+        const results = document.querySelector(
+            page === "poets" ? "#poet-results" : "#book-results"
+        );
 
         if (results) {
             results.innerHTML = filtered.length
@@ -563,7 +875,10 @@ function bindEvents() {
 
     document.querySelector("#contact-form")?.addEventListener("submit", event => {
         event.preventDefault();
-        document.querySelector("#form-message").textContent = t("Xabar yuborildi") + ". " + t("Bu demo shakl, xabar serverga yuborilmadi.");
+
+        document.querySelector("#form-message").textContent =
+            t("Yuborildi") + ". " + t("Bu demo shakl, xabar serverga yuborilmadi.");
+
         event.target.reset();
     });
 }
